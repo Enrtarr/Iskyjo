@@ -9,7 +9,11 @@ import javafx.scene.layout.StackPane;
  * JavaFX component that displays the top card of a {@link Pile}.
  * <p>
  * Automatically updates whenever the pile's size changes, replacing the
- * displayed {@link CardView} with the new top card.
+ * displayed {@link CardView} with the new top card. Shuffling the pile does not
+ * change its size, so it does not refresh the view.
+ * </p>
+ * <p>
+ * Currently unused; the game screen relies on {@link PileTopView} instead.
  * </p>
  */
 public class PileView extends StackPane {

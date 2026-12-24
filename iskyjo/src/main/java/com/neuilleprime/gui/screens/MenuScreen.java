@@ -20,7 +20,6 @@ import javafx.scene.layout.VBox;
  *       and switches to the game screen.</li>
  *   <li><b>Leaderboard</b> — placeholder button (not yet implemented).</li>
  * </ul>
- * </p>
  */
 public class MenuScreen {
 

@@ -9,6 +9,10 @@ import java.util.ArrayList;
  * Category: {@link Joker.JokerCategory#COMBO}.
  * Rarity: {@link Joker.JokerRarity#COMMON}.
  * </p>
+ * <p>
+ * Note: only {@link #applyWithPos(ArrayList)} is implemented, so this joker
+ * changes the score animation but not the actual score.
+ * </p>
  */
 public class ComboLeftJoker extends Joker {
 

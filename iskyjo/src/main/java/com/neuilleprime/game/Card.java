@@ -1,4 +1,10 @@
 package com.neuilleprime.game;
+
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+
 /**
  * Represents a card with a numeric value and a visibility state.
  * <p>
@@ -6,12 +12,6 @@ package com.neuilleprime.game;
  * so that UI components can bind to them and react automatically to changes.
  * </p>
  */
-
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleIntegerProperty;
-
 public class Card {
 
     /** The default card value used when none is specified. */

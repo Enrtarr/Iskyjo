@@ -18,7 +18,7 @@ import javafx.stage.Stage;
  * <p>
  * Follows the standard JavaFX {@link Application} lifecycle:
  * <ol>
- *   <li>{@link #init()} — runs on the main thread before the UI starts;
+ *   <li>{@link #init()} — runs on the JavaFX launcher thread before the UI starts;
  *       used to reset shared game state.</li>
  *   <li>{@link #start(Stage)} — runs on the JavaFX Application Thread;
  *       builds all screens, registers them with a {@link ScreenManager},
@@ -26,13 +26,12 @@ import javafx.stage.Stage;
  *   <li>{@link #stop()} — runs when the window closes; used to release
  *       resources (e.g. a Discord IPC connection).</li>
  * </ol>
- * </p>
  */
 public class MainGui extends Application {
 
     /**
-     * Called before {@link #start(Stage)}, on the main thread (not the JavaFX
-     * Application Thread). Resets the shared game controller to {@code null}
+     * Called before {@link #start(Stage)}, on the JavaFX launcher thread (not the
+     * JavaFX Application Thread). Resets the shared game controller to {@code null}
      * so no stale state leaks between runs.
      *
      * @throws Exception if the super {@code init()} throws

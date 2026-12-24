@@ -25,6 +25,7 @@ import javafx.util.Duration;
  *   <li>Combo detection and step-by-step combo score build-up.</li>
  *   <li>Combo joker effects applied on top of detected combos.</li>
  * </ol>
+ * <p>
  * Each phase is implemented as a JavaFX {@link Timeline} and they are chained
  * via {@code setOnFinished} so they run sequentially.
  * </p>

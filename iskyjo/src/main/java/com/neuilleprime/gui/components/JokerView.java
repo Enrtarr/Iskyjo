@@ -22,6 +22,7 @@ import javafx.util.Duration;
  *   <li><b>Right pane</b> — name, description, rarity, and price labels,
  *       toggled by clicking the artwork image.</li>
  * </ul>
+ * <p>
  * All dimensions are driven by the component's preferred height so the view
  * scales correctly in any layout.
  * </p>
@@ -55,7 +56,7 @@ public class JokerView extends HBox {
     /** Label showing the joker's rarity tier. */
     private Label jokerRarity;
 
-    /** Label showing the joker's buy price. */
+    /** Label showing the joker's base price (the shop charges twice this amount). */
     private Label jokerPrice;
 
     /** Whether the right info pane is currently visible. */

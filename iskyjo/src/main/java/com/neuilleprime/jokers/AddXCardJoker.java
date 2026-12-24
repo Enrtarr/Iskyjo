@@ -8,6 +8,10 @@ import com.neuilleprime.game.*;
  * Category: {@link Joker.JokerCategory#CARD} — applied to one card at a time.
  * Rarity: {@link Joker.JokerRarity#COMMON}.
  * </p>
+ * <p>
+ * Note: jokers of this category are never applied by the game controller, so
+ * this joker can be bought but has no effect in the current build.
+ * </p>
  */
 public class AddXCardJoker extends Joker {
 

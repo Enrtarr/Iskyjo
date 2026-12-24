@@ -28,7 +28,6 @@ import javafx.util.Duration;
  *   <li>The overlay tint colour changes based on the card's numeric value
  *       to give a quick visual cue of the card's range.</li>
  * </ul>
- * </p>
  */
 public class CardView extends StackPane {
 

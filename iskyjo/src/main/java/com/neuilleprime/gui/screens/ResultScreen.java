@@ -38,7 +38,6 @@ import javafx.scene.layout.VBox;
  *   <li>Center — snapshot of the player's final deck for the round.</li>
  *   <li>Right bar — {@link ScoreView} that plays the scoring animation.</li>
  * </ul>
- * </p>
  */
 public class ResultScreen {
 
@@ -196,6 +195,12 @@ public class ResultScreen {
      */
     public static void delay(long millis, Runnable continuation) {
       Task<Void> sleeper = new Task<Void>() {
+          /**
+           * Sleeps for the requested delay.
+           *
+           * @return always {@code null}
+           * @throws Exception never in practice; declared by {@link Task}
+           */
           @Override
           protected Void call() throws Exception {
               try { Thread.sleep(millis); }

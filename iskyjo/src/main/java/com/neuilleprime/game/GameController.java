@@ -26,7 +26,6 @@ import com.neuilleprime.game.events.TurnStartedEvent;
  *   <li>Dispatching game events to registered {@link GameEventListener}s</li>
  *   <li>Delegating shop operations (buy, sell, reroll) to the {@link Shop}</li>
  * </ul>
- * </p>
  */
 public class GameController {
 
@@ -223,6 +222,7 @@ public class GameController {
      * Returns the top cards of both piles as an array.
      *
      * @return array of {@code [drawPileTop, discardPileTop]}
+     * @throws java.util.NoSuchElementException if either pile is empty
      */
     public Card[] getBothPilesTop() {
         return new Card[] {this.drawPile.getAllCards().getLast(), this.discardPile.getAllCards().getLast()};
@@ -276,9 +276,13 @@ public class GameController {
 
     /**
      * Draws the top card from the named pile and stores it as the last drawn card.
+     * <p>
+     * Both piles are accepted regardless of the number of players. The GUI is what
+     * intentionally prevents drawing from the discard pile in single-player games.
+     * </p>
      *
      * @param pileName {@code "draw"} or {@code "discard"} (case-insensitive)
-     * @return the card that was drawn
+     * @return the card that was drawn, or {@code null} if the pile is empty
      * @throws IllegalArgumentException if {@code pileName} is neither "draw" nor "discard"
      */
     public Card drawCard(String pileName) {
@@ -427,6 +431,10 @@ public class GameController {
      * <p>
      * If the combined player score is below the quota, the game state is set to
      * {@code 0} (loss). Otherwise it is set to {@code 2} (proceed to shop).
+     * </p>
+     * <p>
+     * Only {@link JokerCategory#DECK} and {@link JokerCategory#COMBO} jokers are
+     * applied here; {@link JokerCategory#CARD} jokers are ignored.
      * </p>
      *
      * @param setup {@code true} when called as part of initial game setup (first round)

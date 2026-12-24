@@ -50,7 +50,6 @@ import javafx.scene.paint.Color;
  *   <li>Dragging a pile card onto the discard zone → flip a hidden card.</li>
  *   <li>Clicking a hidden deck card → selects it for the flip interaction.</li>
  * </ul>
- * </p>
  */
 public class GameScreen {
 
@@ -142,6 +141,13 @@ public class GameScreen {
 
         GameLogic.gameController.addListener(player, new GameEventListener() {
 
+            /**
+             * Rebuilds the whole game screen for the turn that just started.
+             * Only the local player's turn gets draggable piles, and the discard
+             * pile is intentionally not draggable in single-player games.
+             *
+             * @param event details about the turn that just started
+             */
             @Override
             public void onTurnStarted(TurnStartedEvent event) {
                 Platform.runLater(() -> {
@@ -240,6 +246,12 @@ public class GameScreen {
                 });
             }
 
+            /**
+             * Shows the game-over screen on a loss, or the result screen otherwise.
+             * Does not switch screens when the event comes from the game setup.
+             *
+             * @param event details about the round that just ended
+             */
             @Override
             public void onRoundEnded(RoundEndedEvent event) {
                 Platform.runLater(() -> {

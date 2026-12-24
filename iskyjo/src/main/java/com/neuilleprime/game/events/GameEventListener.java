@@ -18,8 +18,9 @@ public interface GameEventListener {
     default void onTurnStarted(TurnStartedEvent event) {}
 
     /**
-     * Called when the current round ends (either by a player revealing all
-     * their cards, or after the last player has taken their final turn).
+     * Called when the current round ends, i.e. once a player has revealed all
+     * their cards and play has come back to the starting player. Also called once
+     * during game setup, with {@link RoundEndedEvent#setup} set to {@code true}.
      *
      * @param event details about the round result and game state
      */

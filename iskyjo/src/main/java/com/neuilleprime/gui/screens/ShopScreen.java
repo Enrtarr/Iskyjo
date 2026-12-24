@@ -40,7 +40,7 @@ import javafx.scene.paint.Color;
 /**
  * Screen displayed between rounds where the player can buy, sell, and reroll jokers.
  * <p>
- * Listens to three events from the game controller:
+ * Listens to four events from the game controller:
  * <ul>
  *   <li>{@link ShopRerolledEvent} — refreshes the center joker row with the new
  *       offerings, the reroll button, and the current money balance.</li>
@@ -51,14 +51,12 @@ import javafx.scene.paint.Color;
  *   <li>{@link TurnStartedEvent} — switches immediately to the game screen when
  *       all players are ready and the new round begins.</li>
  * </ul>
- * </p>
  * <p>
  * Player interactions use JavaFX drag-and-drop:
  * <ul>
  *   <li>Dragging a shop joker onto the <b>Buy</b> zone → {@link BuyJokerAction}.</li>
  *   <li>Dragging an owned joker onto the <b>Sell</b> zone → {@link SellJokerAction}.</li>
  * </ul>
- * </p>
  */
 public class ShopScreen {
 
@@ -475,6 +473,12 @@ public class ShopScreen {
      */
     public static void delay(long millis, Runnable continuation) {
       Task<Void> sleeper = new Task<Void>() {
+          /**
+           * Sleeps for the requested delay.
+           *
+           * @return always {@code null}
+           * @throws Exception never in practice; declared by {@link Task}
+           */
           @Override
           protected Void call() throws Exception {
               try { Thread.sleep(millis); }

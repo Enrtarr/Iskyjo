@@ -34,8 +34,10 @@ public class Pile {
     /**
      * Creates a pile with a specific size and initializes the distribution of
      * card values to roughly match the game's intended proportions.
+     * Counts are rounded, so the actual size can differ slightly from {@code size}
+     * when it is not a multiple of 30.
      *
-     * @param size total number of cards to populate the pile with
+     * @param size approximate number of cards to populate the pile with
      */
     public Pile(int size) {
         this.size = new SimpleIntegerProperty(0);
@@ -60,7 +62,8 @@ public class Pile {
      * Returns the top card of the pile (the last card in the list) without
      * removing it.
      *
-     * @return the top {@link Card}, or the last element if the pile is non-empty
+     * @return the top {@link Card}
+     * @throws IndexOutOfBoundsException if the pile is empty
      */
     public Card getTop() {
         return this.pile.get(this.size.get()-1);
@@ -80,7 +83,7 @@ public class Pile {
     }
 
     /**
-     * Adds all cards from the given list to the bottom of this pile.
+     * Adds all cards from the given list to the top of this pile, in order.
      *
      * @param cards the list of cards to add
      */
@@ -91,7 +94,7 @@ public class Pile {
     }
 
     /**
-     * Adds a single new card with the given value.
+     * Adds a single new card with the given value to the top of the pile.
      *
      * @param k value of the card to add
      */
@@ -101,7 +104,7 @@ public class Pile {
     }
 
     /**
-     * Adds an existing card instance to the pile.
+     * Adds an existing card instance to the top of the pile.
      *
      * @param c the card to add
      */
@@ -126,6 +129,8 @@ public class Pile {
      * @param n offset from the top (must be &ge; 0)
      * @return the requested {@link Card}, or {@code null} if the pile is empty
      * @throws IllegalArgumentException if {@code n} is negative
+     * @throws IndexOutOfBoundsException if the pile is not empty but has {@code n}
+     *                                   cards or fewer
      */
     public Card pop(int n) {
         if (n < 0) {throw (new IllegalArgumentException("n must be greater or equal than 0"));}
@@ -217,6 +222,7 @@ public class Pile {
 
     /**
      * Removes all cards from the pile.
+     * Note: {@link #sizeProperty()} is not updated by this method.
      */
     public void clear() {
         this.pile.clear();

@@ -32,7 +32,7 @@ public abstract class Joker {
     /** Whether this joker is a consumable (used once then discarded). */
     protected boolean consumable;
 
-    /** Base sell/buy price of this joker. */
+    /** Base price of this joker (sell price; buying costs twice this amount). */
     protected int price;
 
     /**
@@ -43,7 +43,7 @@ public abstract class Joker {
         DECK,
         /** Applied to the list of detected combos. */
         COMBO,
-        /** Applied to a single card. */
+        /** Meant for a single card; not applied anywhere in the current build. */
         CARD,
         /** Miscellaneous effects that don't fit other categories. */
         MISC
@@ -215,6 +215,10 @@ public abstract class Joker {
     /**
      * Applies this joker's effect to the given card.
      * Override in {@link JokerCategory#CARD} jokers.
+     * <p>
+     * Note: nothing calls this method in the current build, so
+     * {@link JokerCategory#CARD} jokers have no effect in game.
+     * </p>
      *
      * @param card the card to modify
      */
@@ -232,26 +236,33 @@ public abstract class Joker {
      * Applies this joker's effect to the given list of combo entries.
      * Each entry is {@code {streak_length, card_value}}.
      * Override in {@link JokerCategory#COMBO} jokers.
+     * <p>
+     * This is the overload used by {@link GameController} to compute the real
+     * score. A joker that only overrides {@link #applyWithPos(ArrayList)} changes
+     * the score animation, but not the actual score.
+     * </p>
      *
      * @param combos list of combo entries to modify in place
      */
     public void apply(ArrayList<int[]> combos) {};
 
     /**
-     * Applies this joker's deck effect and returns the coordinates and new values
-     * of every modified card, for use in score animations.
+     * Computes this joker's deck effect and returns the coordinates and new values
+     * of every affected card, for use in score animations. The deck itself is not
+     * expected to be modified: the animation sets the new values.
      * <p>
      * Each entry is {@code {row, col, newValue}}.
      * </p>
      *
-     * @param deck the deck to modify
-     * @return list of {@code Integer[]{row, col, newValue}} for each changed card
+     * @param deck the deck to read the card values from
+     * @return list of {@code Integer[]{row, col, newValue}} for each affected card
      */
     public ArrayList<Integer[]> applyWithPos(Deck deck) {return new ArrayList<>();};
 
     /**
      * Applies this joker's combo effect and returns the indices of all modified
-     * combo entries, for use in score animations.
+     * combo entries, for use in score animations only. The real score relies on
+     * {@link #apply(ArrayList)}.
      *
      * @param combos list of combo entries (each is {@code int[][] {header, coords...}})
      * @return list of indices into {@code combos} that were modified
@@ -259,10 +270,16 @@ public abstract class Joker {
     public ArrayList<Integer> applyWithPos(ArrayList<int[][]> combos) {return new ArrayList<>();};
 
     /**
-     * Maps each registered joker class to its rarity.
+     * Maps each registered joker class to the rarity used by the shop's random
+     * selection (see {@link #getRandomType()}).
      * <p>
      * <strong>Note:</strong> every new joker type must be added here, in the
      * shop, and in its own class.
+     * </p>
+     * <p>
+     * These values are independent from {@link #getRarity()}:
+     * {@link AddXDeckJoker} is displayed as {@link JokerRarity#RARE} but is
+     * registered here, and therefore drawn, as {@link JokerRarity#COMMON}.
      * </p>
      */
     // BIEN PENSER A RAJOUTER LE JOKER ICI, DANS LE SHOP, ET DANS LE JOKER LUI-MÊME !

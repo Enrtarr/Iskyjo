@@ -63,10 +63,13 @@ public class Player {
     /** Number of jokers shown per shop reroll. */
     private int shopRerollAmount;
 
-    /** Base price for a shop reroll (resets each round). */
+    /** Base price for a shop reroll (starting value of the reroll price). */
     private int shopRerollBasePrice;
 
-    /** Current price for the next shop reroll (increases after each reroll). */
+    /**
+     * Current price for the next shop reroll. Increases after each paid reroll and
+     * only goes back to the base price when the player is reset for a new game.
+     */
     private int shopRerollPrice;
 
     /** Display name of the player. */
@@ -282,7 +285,7 @@ public class Player {
 
     /**
      * Returns the current price of the next shop reroll.
-     * This increases after each reroll within a round.
+     * This increases after each paid reroll and carries over between rounds.
      *
      * @return current reroll price
      */

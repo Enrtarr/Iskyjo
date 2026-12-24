@@ -6,14 +6,15 @@ import com.neuilleprime.game.Deck;
 import com.neuilleprime.game.Player;
 
 /**
- * Event fired when a round ends, carrying the final scoring data and snapshots
- * of each player's deck and money at the moment the round concluded.
+ * Event fired when a round ends (and once during game setup), carrying the
+ * resulting game state and snapshots of each player's deck and money taken
+ * before scoring.
  */
 public class RoundEndedEvent {
 
     /**
-     * The score threshold that had to be reached this round.
-     * In the next round this value represents the new quota.
+     * The score threshold to reach in the upcoming round (not the one that was
+     * just played).
      */
     public final int roundScore;
 
@@ -36,13 +37,13 @@ public class RoundEndedEvent {
     /** Snapshot of each player's deck as it was at round end (before cleanup). */
     public final Map<Player, Deck> playerDecks;
 
-    /** Snapshot of each player's money balance at round end. */
+    /** Snapshot of each player's money balance before the round's payout. */
     public final Map<Player, Integer> playerMoneys;
 
     /**
      * Constructs a new {@code RoundEndedEvent}.
      *
-     * @param roundScore   the score threshold for the round that just ended
+     * @param roundScore   the score threshold for the upcoming round
      * @param gameState    the resulting game state (0=loss, 1=next turn, 2=shop)
      * @param setup        whether this is a setup (first-round) event
      * @param playerDecks  map of player to their deck snapshot

@@ -9,7 +9,8 @@ import com.neuilleprime.game.*;
  * <p>
  * Category: {@link Joker.JokerCategory#DECK} — applied to the entire deck
  * during the scoring phase.
- * Rarity: {@link Joker.JokerRarity#RARE}.
+ * Rarity: {@link Joker.JokerRarity#RARE} (display only: the shop currently
+ * draws it with {@link Joker.JokerRarity#COMMON} odds).
  * </p>
  */
 public class AddXDeckJoker extends Joker {
@@ -69,14 +70,14 @@ public class AddXDeckJoker extends Joker {
     }
 
     /**
-     * Increases every card in the deck by {@link #value} and returns the
-     * coordinates and new values for animation purposes.
+     * Computes the value of every card increased by {@link #value} and returns the
+     * coordinates and new values for animation purposes. The deck is not modified.
      * <p>
      * Each entry in the returned list is {@code {row, col, newValue}}.
      * </p>
      *
-     * @param deck the deck to modify
-     * @return list of {@code Integer[]{row, col, newValue}} for every modified card
+     * @param deck the deck to read the card values from
+     * @return list of {@code Integer[]{row, col, newValue}} for every card
      */
     @Override
     public ArrayList<Integer[]> applyWithPos(Deck deck) {

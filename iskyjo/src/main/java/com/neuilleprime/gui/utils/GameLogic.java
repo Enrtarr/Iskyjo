@@ -16,8 +16,8 @@ public class GameLogic {
 
     /**
      * The active game controller.
-     * Set to {@code null} between games and initialized before the game screen
-     * is shown.
+     * Set to {@code null} at startup, created when the game screen is built, then
+     * reused for every game until the application closes.
      */
     public static GameController gameController;
 

@@ -16,6 +16,9 @@ import javafx.scene.layout.VBox;
  * on the shop screen). All colours, font sizes, and padding scale with the
  * component's preferred dimensions.
  * </p>
+ * <p>
+ * Currently unused; all screens use {@link VTextBox} for their drop zones.
+ * </p>
  */
 public class VZoneView extends VBox {
 

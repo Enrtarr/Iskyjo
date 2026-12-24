@@ -610,7 +610,6 @@ public class Deck {
      *   <li>{@code entry[0] = {streak_length, card_value}}</li>
      *   <li>{@code entry[1..n] = {row, col}} for each card in the streak</li>
      * </ul>
-     * </p>
      *
      * @param length the streak length
      * @param value  the card value shared by all cards in the streak
@@ -808,7 +807,6 @@ public class Deck {
      *   <li>{@code entry[0] = {streak_length, card_value}}</li>
      *   <li>{@code entry[1..n] = {row, col}} for each card in the streak</li>
      * </ul>
-     * </p>
      *
      * @return list of all combo entries with their card coordinates
      */
